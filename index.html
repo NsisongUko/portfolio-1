@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nsisong UKO · Product Manager</title>
+    <!-- Google Fonts for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #fafafa;
+            color: #1e1e2f;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary: #2b2d42;
+            --accent: #3a6ea5;
+            --accent-light: #eef4fb;
+            --gray-light: #f0f2f5;
+            --gray-mid: #6b7280;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+            --border-radius: 16px;
+            --max-width: 1200px;
+            --nav-height: 72px;
+        }
+
+        /* ===== Container ===== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Sticky Navigation ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--nav-height);
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--primary);
+            transition: color 0.2s ease;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* Mobile menu toggle (hidden on desktop) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            padding: 0.25rem 0.5rem;
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(58, 110, 165, 0.25);
+        }
+
+        .btn:hover {
+            background-color: #2a5580;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            padding: 4rem 0 5rem 0;
+            background: linear-gradient(145deg, #ffffff 0%, #f7f9fc 100%);
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.875rem;
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .hero-text .title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.125rem;
+            color: var(--gray-mid);
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 0 0 280px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: var(--shadow-sm);
+            border: 6px solid #ffffff;
+            background: #e6e9f0;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* ===== Section styling ===== */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== About ===== */
+        .about {
+            background: #ffffff;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            color: #2e2e3e;
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            background: var(--gray-light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+        }
+
+        .detail-item h4 {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            margin-bottom: 0.35rem;
+        }
+
+        .detail-item p {
+            font-weight: 500;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        /* ===== Projects / Case Studies ===== */
+        .projects {
+            background: var(--gray-light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .project-card p {
+            color: var(--gray-mid);
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            margin-bottom: 1rem;
+            align-self: flex-start;
+        }
+
+        .project-link {
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: gap 0.2s ease;
+        }
+
+        .project-link:hover {
+            gap: 0.6rem;
+            text-decoration: underline;
+        }
+
+        /* ===== Contact ===== */
+        .contact {
+            background: #ffffff;
+        }
+
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            font-size: 1.15rem;
+            color: var(--gray-mid);
+            margin-bottom: 2rem;
+        }
+
+        .contact-email {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .contact-email:hover {
+            border-bottom-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.75);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav-container {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+                padding: 1rem 0 1.5rem 0;
+                background: transparent;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.1rem;
+                display: block;
+                width: 100%;
+                padding: 0.5rem 0;
+            }
+
+            .hero {
+                padding: 2.5rem 0 3rem 0;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-text .title {
+                font-size: 1.25rem;
+            }
+
+            .hero-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .hero-image {
+                flex: 0 0 200px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-details {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .contact-email {
+                font-size: 1.2rem;
+            }
+
+            .social-links {
+                gap: 1rem;
+            }
+
+            .social-links a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .nav-container {
+                padding: 0 16px;
+            }
+
+            .hero-text h1 {
+                font-size: 1.9rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== STICKY NAVIGATION ===== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Alex<span>R</span></a>
+            <!-- Mobile menu toggle button -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">Product Manager</span>
+                    <h1>Alex Rivera</h1>
+                    <p class="title">Building products that people love</p>
+                    <p>I’m a strategic product manager with 8+ years of experience in SaaS and consumer tech. I bridge business goals, user needs, and technology to deliver meaningful outcomes.</p>
+                    <a href="#contact" class="btn">Let's talk →</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Headshot image from the folder (placeholder using a professional avatar) -->
+                    <img 
+                        src="IMG_8274.jpg" 
+                        alt="Alex Rivera, Product Manager headshot"
+                        loading="eager"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT SECTION ===== -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About me</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>I’m a product manager with a background in computer science and design thinking. Over the past 8 years, I’ve led cross-functional teams at startups and scale-ups to launch products that users rely on daily.</p>
+                        <p>My approach is rooted in empathy: I spend as much time with customers as I do with data. I believe the best products are built at the intersection of business viability, technical feasibility, and human desirability.</p>
+                        <p>Outside of work, I mentor aspiring PMs, write about product strategy, and experiment with AI side projects.</p>
+                    </div>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <h4>Experience</h4>
+                            <p>8+ years</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Focus</h4>
+                            <p>SaaS · Fintech · Health</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Location</h4>
+                            <p>San Francisco, CA</p>
+                        </div>
+                        <div class="detail-item">
+                            <h4>Interests</h4>
+                            <p>AI, design systems, mentoring</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS / CASE STUDIES ===== -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2 class="section-title">Case studies</h2>
+                <div class="projects-grid">
+                    <!-- Case Study Card 1 -->
+                    <article class="project-card">
+                        <span class="project-tag">SaaS Platform</span>
+                        <h3>FlowBoard</h3>
+                        <p>Led the end-to-end redesign of a project management tool, increasing daily active users by 42% and reducing churn by 18%.</p>
+                        <a href="#" class="project-link" onclick="alert('Case study: FlowBoard — full breakdown coming soon!'); return false;">Read case study →</a>
+                    </article>
+                    <!-- Case Study Card 2 -->
+                    <article class="project-card">
+                        <span class="project-tag">Fintech</span>
+                        <h3>PayPulse</h3>
+                        <p>Launched a B2B payments feature from concept to market in 6 months, processing $2M+ in its first quarter.</p>
+                        <a href="#" class="project-link" onclick="alert('Case study: PayPulse — full breakdown coming soon!'); return false;">Read case study →</a>
+                    </article>
+                    <!-- Case Study Card 3 -->
+                    <article class="project-card">
+                        <span class="project-tag">Health Tech</span>
+                        <h3>CareConnect</h3>
+                        <p>Developed a patient engagement platform that improved appointment adherence by 31% across 12 clinics.</p>
+                        <a href="#" class="project-link" onclick="alert('Case study: CareConnect — full breakdown coming soon!'); return false;">Read case study →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT SECTION ===== -->
+        <section id="contact" class="contact">
+            <div class="container contact-content">
+                <h2 class="section-title">Contact</h2>
+                <p>Have a project in mind or just want to connect? I’d love to hear from you.</p>
+                <a href="mailto:alex.rivera@example.com" class="contact-email">alex.rivera@example.com</a>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/alexrivera" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://twitter.com/alexrivera_pm" target="_blank" rel="noopener noreferrer">Twitter / X</a>
+                    <a href="https://github.com/alexrivera" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 Alex Rivera. Built with care. <a href="#home">Back to top ↑</a></p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // --- Mobile menu toggle ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                // Optional: change icon
+                menuToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            });
+        }
+
+        // --- Close mobile menu when a link is clicked ---
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                if (menuToggle) menuToggle.textContent = '☰';
+            });
+        });
+
+        // --- Smooth scroll for anchor links (with sticky offset) ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const headerOffset = 72; // height of sticky nav
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // --- CTA button functionality: "Let's talk" scrolls to contact (already handled by anchor) ---
+        // Additional: Make the CTA button explicitly scroll (optional; anchor already does it)
+        // But we ensure it works if clicked with modifier keys etc. – no extra needed.
+
+        // --- Case study "Read case study" links: they use onclick alert to demonstrate functionality.
+        // Alternatively, we could link to actual pages, but here they are placeholders.
+
+        // --- Optional: Dynamically highlight active nav link on scroll ---
+        // (Nice to have, but not required. Keeping it simple.)
+    </script>
+</body>
+</html>
